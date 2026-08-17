@@ -1,0 +1,24 @@
+name: nexo_network
+description: >
+  Nexo's LAN networking layer — the ephemeral pairing channel, mDNS discovery
+  logic, and the mutually-pinned TLS transfer transport. Pure Dart (dart:io) with
+  no Flutter dependency so every socket path is testable with `dart test` against
+  real sockets rather than mocks; the platform-plugin bindings discovery needs are
+  injected from nexo_platform.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+  nexo_security: ^0.1.0
+
+  crypto: ^3.0.7
+
+dev_dependencies:
+  test: ^1.25.0

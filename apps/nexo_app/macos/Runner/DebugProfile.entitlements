@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Keep this file and Release.entitlements in sync except for allow-jit.
+  scripts/check_entitlements.sh enforces that; run it before shipping.
+  Edit these files directly — Xcode's capabilities UI rewrites only one of
+  them, or creates a third, and both outcomes break release builds.
+-->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+
+	<!-- Dart JIT. Debug and profile only; release runs AOT. -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+
+	<!-- Accept inbound connections from paired devices on the LAN.
+	     Present in the Flutter template by default. -->
+	<key>com.apple.security.network.server</key>
+	<true/>
+
+	<!-- Make outbound connections to paired devices.
+	     NOT in the Flutter template. Without it every outgoing socket fails
+	     with "Operation not permitted (errno = 1)", which reads like a
+	     networking bug rather than a missing entitlement. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- Read files the user picks for sending; write received files. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+
+	<!-- Default destination for received files. -->
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+
+	<!-- Remember a user-chosen destination folder across launches via
+	     security-scoped bookmarks. -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+
+	<!-- REQUIRED for the device private key. Verified empirically: without
+	     this entitlement, flutter_secure_storage's Keychain write FAILS on
+	     macOS ("Secure storage write failed for nexo.identity.private_key"),
+	     so the device can never establish an identity.
+
+	     Adding it makes Xcode demand a development signing certificate. See
+	     docs/architecture/macos-platform-architecture.md §9 — a signing
+	     identity is a prerequisite for running Nexo on macOS at all. -->
+	<key>keychain-access-groups</key>
+	<array/>
+</dict>
+</plist>

@@ -1,0 +1,22 @@
+# Inherits the workspace rules; adds one exclusion the root cannot know about.
+include: ../../analysis_options.yaml
+
+analyzer:
+  # An `exclude` list in an including file REPLACES the parent's rather than
+  # merging with it, so the root's generated-code exclusions are repeated here.
+  # Keep them in sync with ../../analysis_options.yaml.
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.drift.dart"
+    # Written by `dart run drift_dev schema generate`. It is a verbatim
+    # snapshot of a past schema — editing it to satisfy a lint would make the
+    # migration tests verify a schema that never existed.
+    - "test/generated_migrations/**"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**

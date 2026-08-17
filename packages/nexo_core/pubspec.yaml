@@ -1,0 +1,12 @@
+name: nexo_core
+description: Shared primitives for Nexo — results, failures, logging, ids and clock.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dev_dependencies:
+  test: ^1.25.0

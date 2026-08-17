@@ -1,0 +1,14 @@
+# Drift codegen options for nexo_data.
+#
+# `store_date_time_values_as_text` must stay in lockstep with
+# `NexoDatabase.options`. The runtime option decides how values are written;
+# this one decides what the generated schema snapshots and migration tooling
+# believe. If they disagree, migration tests pass against a schema the app
+# never actually produces — which is the worst possible place for a
+# disagreement in a local-first app.
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          store_date_time_values_as_text: true

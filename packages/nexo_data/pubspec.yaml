@@ -1,0 +1,30 @@
+name: nexo_data
+description: >
+  Nexo's local database and repositories — Drift schema, DAOs and the
+  repository implementations behind the shared contracts. Deliberately pure
+  Dart with no Flutter dependency so the database is testable against real
+  in-memory SQLite under `dart test`; the Flutter connection lives in
+  nexo_data_flutter.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+
+  drift: ^2.34.0
+
+  # Provides the SQLite library itself. `sqlite3_flutter_libs` is deliberately
+  # NOT used: it is an empty EOL stub, and sqlite3 3.x bundles SQLite through
+  # Dart build hooks with no native build configuration (ADR-003).
+  sqlite3: ^3.5.0
+
+dev_dependencies:
+  test: ^1.25.0
+  drift_dev: ^2.34.0
+  build_runner: ^2.16.0

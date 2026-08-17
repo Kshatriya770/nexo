@@ -1,0 +1,59 @@
+name: nexo_app
+description: "Nexo — connect your devices, move anything."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+  nexo_security: ^0.1.0
+  nexo_network: ^0.1.0
+  nexo_platform: ^0.1.0
+  nexo_data: ^0.1.0
+  nexo_data_flutter: ^0.1.0
+  nexo_sync: ^0.1.0
+
+  # QR generation for the pairing host. pretty_qr_code rather than qr_flutter,
+  # which has not shipped since 2023 (ADR-003).
+  pretty_qr_code: ^3.6.0
+  # QR scanning for the joiner. Supports macOS as well as Android, so the
+  # pairing direction can be reversed later without swapping packages.
+  mobile_scanner: ^7.4.0
+  path_provider: ^2.1.0
+  path: ^1.9.0
+  crypto: ^3.0.7
+
+  # State management. See ADR-003 for why Riverpod over Bloc.
+  # NOTE: Riverpod 3 pauses providers whose consumers leave the widget tree.
+  # Long-lived services (discovery, transfer engine) must be keepAlive and must
+  # not depend on a widget being mounted.
+  flutter_riverpod: ^3.0.0
+
+  # macOS Keychain / Android Keystore, behind nexo_security's
+  # SecureKeyValueStore interface.
+  flutter_secure_storage: ^11.0.0
+
+  # Device name and platform for the pairing handshake.
+  device_info_plus: ^13.0.0
+  package_info_plus: ^10.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Runs on a real device with real platform channels, which is the only way to
+  # verify Keychain/Keystore behaviour. Widget tests cannot reach it.
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

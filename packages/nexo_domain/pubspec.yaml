@@ -1,0 +1,18 @@
+name: nexo_domain
+description: >
+  Pure Nexo domain model — entities, enums and business rules. Depends only on
+  nexo_core. No Flutter, no IO, no database, no network. This constraint is what
+  keeps the domain testable and portable to future platforms.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  nexo_core: ^0.1.0
+
+dev_dependencies:
+  test: ^1.25.0

@@ -1,0 +1,99 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Networking.
+
+         INTERNET is deliberately declared HERE and not only in the debug and
+         profile manifests. The Flutter template puts it in those two alone, so
+         every socket works during development and the release build cannot open
+         one at all — a failure that is invisible until a user installs the app.
+
+         CHANGE_WIFI_MULTICAST_STATE is what lets Kotlin take the multicast lock
+         mDNS needs; Dart cannot acquire it. It also satisfies the extra
+         permission the connectedDevice foreground-service type would otherwise
+         require. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Staying discoverable while not in the foreground. Below
+         IMPORTANCE_FOREGROUND the system releases the multicast lock and every
+         NSD request — including our own advertisement — silently stops
+         receiving traffic, with no callback. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!-- Progress and completion notifications. Denial does NOT stop the
+         foreground service: transfers still complete, we only lose visibility.
+         Never gate a transfer on this. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Deliberately NOT declared, each for a specific reason recorded in
+         docs/architecture/android-platform-architecture.md §8:
+           MANAGE_EXTERNAL_STORAGE  - Play disqualifies Nexo's use case twice
+           READ_MEDIA_*             - the photo picker and ACTION_OPEN_DOCUMENT
+                                      cover everything without it
+           ACCESS_FINE_LOCATION     - not required by NSD
+           NEARBY_WIFI_DEVICES      - does not gate NSD
+           REQUEST_IGNORE_BATTERY_OPTIMIZATIONS - prohibited by Play for this
+                                      class of app
+           WAKE_LOCK                - triggers the battery quality metric
+           ACCESS_LOCAL_NETWORK     - the docs say not to declare it while
+                                      targeting SDK <= 36 -->
+
+    <application
+        android:label="Nexo"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- connectedDevice, NOT dataSync.
+             dataSync is capped at 6 hours per rolling 24, after which the system
+             calls onTimeout() and then kills the process, and it has been banned
+             from BOOT_COMPLETED starts since Android 15. That cap would kill an
+             always-on discovery service within a day. connectedDevice has no
+             timeout and describes what Nexo actually is: a companion to a
+             specific paired machine. See ADR-007 and the Android platform doc §2. -->
+        <service
+            android:name=".NexoTransportService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

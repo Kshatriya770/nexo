@@ -1,0 +1,86 @@
+# ---- Dart / Flutter ----
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock.bak
+**/doc/api/
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-versions
+*.dart.js
+*.info.json
+*.js_
+*.js.deps
+*.js.map
+coverage/
+lcov.info
+
+# Generated code is committed for reproducible builds; uncomment to exclude.
+# *.g.dart
+# *.freezed.dart
+# *.drift.dart
+
+# ---- IDE ----
+.idea/
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+*.iml
+*.ipr
+*.iws
+.history/
+
+# ---- macOS ----
+.DS_Store
+**/.DS_Store
+**/xcuserdata/
+**/*.xcworkspace/xcuserdata/
+**/Pods/
+**/Flutter/ephemeral/
+**/Flutter/Flutter-Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+macos/Flutter/GeneratedPluginRegistrant.swift
+
+# ---- Android ----
+**/android/.gradle/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/gradle-wrapper.jar
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+*.jks
+*.keystore
+!debug.keystore
+
+# ---- Secrets / local config ----
+# Nexo must never commit credentials. Supabase publishable keys are injected
+# at build time via --dart-define-from-file; secret keys never enter this repo.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+supabase/.temp/
+supabase/.branches/
+
+# ---- Nexo local runtime artifacts ----
+# Device identity keys, local databases and received files are per-machine state.
+*.nexo.db
+*.nexo.db-journal
+*.nexo.db-wal
+*.nexo.db-shm
+/scratch/
+
+# Stray artifacts from tooling/research runs
+/.json
+
+# Product and internal engineering documentation are kept private.
+/docs/
+/NEXO_PRD.md
+/CLAUDE.md

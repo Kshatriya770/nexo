@@ -1,0 +1,42 @@
+# Shared analysis rules for every package in the workspace.
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    # Spikes are standalone diagnostic scripts whose output IS the deliverable.
+    # They are runnable evidence, not production code, and each has its own
+    # pubspec. Excluded so `dart analyze` stays signal, not noise.
+    - spikes/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.drift.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Nexo's failure model is explicit; an ignored Future is usually a dropped
+    # error, which the PRD forbids (§27).
+    unawaited_futures: error
+    # Domain code must not accidentally depend on implementation packages.
+    implementation_imports: error
+
+linter:
+  # Map form throughout: `rules` accepts a list or a map, never a mix.
+  rules:
+    avoid_print: true
+    prefer_final_locals: true
+    unawaited_futures: true
+    always_declare_return_types: true
+
+    # Conflicts with the private-field + named-parameter idiom Nexo uses to keep
+    # fields encapsulated: Dart cannot express `this._field` as a named
+    # parameter, so the suggested fix is not actually available.
+    prefer_initializing_formals: false

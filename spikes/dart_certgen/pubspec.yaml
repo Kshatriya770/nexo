@@ -1,0 +1,9 @@
+name: certgen_spike
+description: Can pure Dart mint an X.509 cert that Dart's own TLS stack accepts?
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  basic_utils: ^5.8.2
+  pointycastle: ^4.0.0
+  crypto: ^3.0.7

@@ -1,0 +1,32 @@
+name: nexo_data_flutter
+description: >
+  The Flutter-side connection for Nexo's database. Exists only so nexo_data
+  itself can stay pure Dart: everything that needs path_provider or a Flutter
+  plugin lives here, and nothing else.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  nexo_core: ^0.1.0
+  nexo_data: ^0.1.0
+
+  drift: ^2.34.0
+
+  # Supplies `driftDatabase(name:)`, which puts SQLite on a background isolate
+  # by default. It pulls sqlite3_flutter_libs transitively; that is drift's
+  # choice, not ours — ADR-003's "do not add sqlite3_flutter_libs" is about
+  # never depending on it directly.
+  drift_flutter: ^0.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

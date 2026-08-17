@@ -1,0 +1,32 @@
+name: nexo_platform
+description: >
+  Platform bindings Nexo's networking layer needs — the mDNS plugin adapter
+  today, clipboard and notification bridges later. Everything here is a thin
+  translation layer over a plugin: the logic that is worth testing lives in
+  nexo_network, which has no Flutter dependency precisely so it can be tested
+  without a device.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+  nexo_network: ^0.1.0
+
+  # mDNS/DNS-SD. Chosen in ADR-003 because it sits on the modern native stacks
+  # (NsdManager, NWBrowser/NWListener) while `nsd` and `flutter_nsd` sit on
+  # NSNetService, which is formally deprecated as of macOS 27.
+  bonsoir: ^7.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

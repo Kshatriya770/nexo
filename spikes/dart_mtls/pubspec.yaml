@@ -1,0 +1,9 @@
+name: mtls_spike
+description: Verifies mutual TLS with self-signed certs + SHA-256 fingerprint pinning in pure Dart.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  crypto: ^3.0.0

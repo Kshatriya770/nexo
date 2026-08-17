@@ -1,0 +1,23 @@
+name: nexo_sync
+description: >
+  Nexo's persistent sync queue — durable enqueue, atomic claiming, and capped
+  exponential backoff with jitter. Pure Dart: the queue's correctness is
+  testable without a device, and it must be, because retry bugs only show up
+  under conditions that are miserable to reproduce by hand.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+  nexo_data: ^0.1.0
+
+dev_dependencies:
+  test: ^1.25.0
+  drift: ^2.34.0
+  sqlite3: ^3.5.0

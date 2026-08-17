@@ -1,0 +1,29 @@
+name: nexo_security
+description: >
+  Device identity for Nexo — keypair and X.509 certificate generation, device
+  fingerprints, and the TLS trust bundle. Pure Dart with no Flutter dependency
+  so identity logic is testable without a device; platform secure storage is
+  injected behind SecureKeyValueStore.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  nexo_core: ^0.1.0
+  nexo_domain: ^0.1.0
+
+  # Used ONLY to construct X.509 certificates. The transport's actual
+  # cryptography is BoringSSL via dart:io. pointycastle has no X25519 and no
+  # Ed25519 and must never become a general-purpose crypto library here.
+  # See ADR-003 and the certgen spike.
+  basic_utils: ^5.8.2
+  pointycastle: ^4.0.0
+
+  crypto: ^3.0.7
+
+dev_dependencies:
+  test: ^1.25.0

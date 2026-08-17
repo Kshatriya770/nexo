@@ -1,0 +1,14 @@
+# Inherit the workspace rules so the app is held to the same standard as the
+# packages. A separate rule set here would let lint drift between the app and
+# the libraries it consumes, which is exactly the kind of divergence that gets
+# missed when several agents work in parallel.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+include: ../../analysis_options.yaml

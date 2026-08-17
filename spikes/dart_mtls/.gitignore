@@ -1,0 +1,3 @@
+certs/
+.dart_tool/
+pubspec.lock

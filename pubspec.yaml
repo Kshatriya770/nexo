@@ -1,0 +1,23 @@
+name: nexo_workspace
+description: Nexo monorepo root. Not a published package; exists to define the workspace.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+# Dart pub workspaces (stable) rather than melos: resolution is handled by the SDK
+# itself, giving one lockfile and one `pub get` across every package. Melos would
+# add a dependency to solve a problem the toolchain already solves. See ADR-003.
+workspace:
+  - packages/nexo_core
+  - packages/nexo_domain
+  - packages/nexo_security
+  - packages/nexo_network
+  - packages/nexo_platform
+  - packages/nexo_data
+  - packages/nexo_data_flutter
+  - packages/nexo_sync
+  - apps/nexo_app
+
+dev_dependencies:
+  test: ^1.25.0
